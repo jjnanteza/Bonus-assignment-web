@@ -1,0 +1,57 @@
+<!--Add shared header and nav bar-->
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+<!--Container for editing an existing car record-->
+<div class ="container py-4 mb-5">
+    <div class="row">
+        <div class="col-md-12">
+            <h1><%= title%></h1>
+            <br>
+            <!--Submits updated values via HTTP POST-->
+            <form class="form" method="post">
+                <!--Prefilled car name input area-->
+                <div class="form-group">
+                    <label for="carTextField">Car Name</label>
+                    <input type ="text" class="form-control" id ="carTextField" placeholder="Toyota 4runner" name="name" value="<%= Car.name %>" required>
+                </div>
+                <br>
+                <!--Prefilled year input area-->
+                <div class="form-group">
+                    <label for="yearTextField">Year</label>
+                    <input type ="text" class="form-control" id ="yearTextField" placeholder="2022" name="year" value="<%= Car.year %>" required>
+                </div>
+                <br>
+                <!--Prefilled engine type-->
+                <div class="form-group">
+                    <label for="engine">Engine</label>
+                    <input type ="text" class="form-control" id ="engineTextField" placeholder="2.5L i4" name="engine" value="<%= Car.engine %>" required>
+                </div>
+                <br>
+                <!--Prefilled price area-->
+                <div class="form-group">
+                    <label for="priceTextField">Price</label>
+                    <input type ="text" class="form-control" id ="priceTextField" placeholder="Enter the car's price" name="price" value="<%= Car.price %>" required>
+                </div>
+                <br>
+                <!--Prefilled description area-->
+                <div class="form-group">
+                    <label for="descriptionTextField">Description</label>
+                    <textarea type ="text" class="form-control" id ="descriptionTextField" placeholder="Enter a brief description" name="description" required><%= Car.description %></textarea>
+                </div>
+                <br>
+                <!--Submit button to send updates-->
+                <button class="btn btn-success" type="submit">
+                    <i class ="fa-solid fa-upload"></i>Submit
+                </button>
+                
+                <a href="/cars" class="btn btn-warning">
+                    <i class="fa-solid fa-ban"></i>Cancel
+                </a>
+              
+            </form>
+            
+        </div>
+       
+    </div>
+</div>
+<%- include ../partials/footer.ejs %>   

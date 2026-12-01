@@ -1,0 +1,64 @@
+<%- include ../Partials/header.ejs %> 
+<%- include ../Partials/main_nav.ejs %>
+<main class="container pb-5 mb-5">
+    <!--Message Area-->
+    <% if(message.length > 0) {%>
+        <div class="alert alert-danger">
+            <%= message %>
+        </div>
+    <% } %>
+    <div class="row">
+        <div class="offset-md-1 col-md-9">
+            <h1>Please Register</h1>
+            <form class="form" method="post" autocomplete="off">
+                <fieldset class="form-group">
+                    <!--Username input spot-->
+                    <label for="username">Username:</label>
+                    <input type="text" class="form-control"
+                    name="username" 
+                    placeholder="Enter the username"
+                    id="username" required autofocus>
+                </fieldset>
+                <br>
+                <fieldset class="form-group">
+                   <!--Password input spot-->
+                    <label for="password">Password:</label>
+                    <input type="password" class="form-control"
+                    name="password" 
+                    placeholder="Enter the password"
+                    id="password" required>
+                </fieldset>
+                <br>
+                <fieldset class="form-group">
+                    <!--Email input spot-->
+                    <label for="email">Email:</label>
+                    <input type="email" class="form-control"
+                    name="email" 
+                    placeholder="Enter the email"
+                    id="email" required autofocus>
+                </fieldset>
+                <br>
+                <fieldset class="form-group">
+                    <!--Displayname input spot-->
+                    <label for="displayName">Display Name:</label>
+                    <input type="text" class="form-control"
+                    name="displayName" 
+                    placeholder="Enter the displayName"
+                    id="displayName" required>
+                    
+                </fieldset>
+                <br>
+                <fieldset class="form-group text-right">
+                    <input type="submit" class="btn btn-success"
+                    value="Register">
+                    <a href="/">
+                    <input type="button" class="btn btn-warning"
+                    value="Cancel">
+                    </a>
+                    
+                </fieldset>
+            </form>
+        </div>
+    </div>
+</main>
+<%- include ../Partials/footer.ejs %>

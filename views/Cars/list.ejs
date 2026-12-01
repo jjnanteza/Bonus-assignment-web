@@ -1,0 +1,66 @@
+<%- include ../Partials/header.ejs %>
+<%- include ../Partials/main_nav.ejs %>
+<!--container for car list and padding for the fixed footer-->
+<main class="container pb-5 mb-5">
+    <div class="row">
+        <div class="offset-md-1 col-md-10">
+            <h1>Car List</h1>
+            <% if (typeof displayName !== 'undefined' && displayName) { %>
+            <!--Link to the form to add a new car to the list-->
+            <a href="/cars/add" class="btn btn-warning" role="button">
+                <i class="fas fa-plus-circle"></i>Add a Car
+            </a>
+            <% } %>
+            <br>
+            <!--respondive rounded wrapper for the table-->
+            <div class="table-responsive rounded-4 overflow-hidden border border-2 border-dark">
+                <table class="table table-bordered table-striped table-hover mb-0 border-secondary">
+                    <!--Row for table column names-->
+                    <thead class="border-2">
+                        <tr>
+                            <th class="text-center col-2">Name</th>
+                            <th class="text-center col-1">Year</th>
+                            <th class="text-center col-2">Engine</th>
+                            <th class="text-center col-1">Price</th>
+                            <th class="text-center col-4">Description</th>
+                            <% if (typeof displayName !== 'undefined' && displayName) { %>
+                            <th class="text-center col-2">Actions</th>
+                            <% } %>
+                        </tr>
+                    </thead>
+
+                <!--loop through every card document in Carlist and render a table row for each -->
+                <% for(let count=0;count<Carlist.length;count++) {%>
+                    <tr> 
+                        <td class="text-center col-2"><%=Carlist[count].name %></td>
+                        <td class="text-center col-1"><%=Carlist[count].year %></td>
+                        <td class="text-center col-2"><%=Carlist[count].engine %></td>
+                        <td class="text-center col-1">$<%=Carlist[count].price %></td>
+                        <td class="text-center col-4"><%=Carlist[count].description %></td>
+                        
+                        <% if (typeof displayName !== 'undefined' && displayName) { %>
+                        <!--edit and delete action buttons connected to car documents by their ids-->
+                        <td class="text-center col-2">
+                            <a href="/cars/edit/<%= Carlist[count]._id %>"
+                                class="btn btn-info btn-md mb-1"> 
+                                <i class="fas fa-pencil-alt"></i>Edit</a>
+                            
+                                
+                            <!--Delete button with warning to ask users if they would like to proceed with deletion-->
+                             <a href="/cars/delete/<%= Carlist[count]._id %>"
+                                class="btn btn-danger btn-sm" 
+                                
+                                onclick="return confirm('Are you sure you would like to delete this car? It cannot be undone');">
+                                <i class="fas fa-trash-alt "></i>Delete</a>
+                        </td>
+                        <% } %>
+                    </tr> 
+                    <%}
+                 %>
+                </table>
+            </div>
+        </div>
+    </div>
+</main>
+<!--Add the shared footer-->
+<%- include ../partials/footer.ejs %>

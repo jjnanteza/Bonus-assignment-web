@@ -1,0 +1,37 @@
+@charset "UTF-8";
+/*Changes to bodies for all views*/
+body{
+background-color: #fbf7f2 !important;
+  color:#1c1917 !important;
+  font-family:Georgia, "Times New Roman", Times, serif !important;
+}
+/* Add a different color to the nav bar background and border*/
+.navbar.bg-dark {
+  background-color: #16181d !important;
+  border-bottom: 2px solid #ff8000;
+}
+
+/*Footer color and border change*/
+.navbar.fixed-bottom {
+  background-color: #16181d !important;
+  border-bottom: 2px solid #ff8000;
+}
+/*Nav bar details in orange*/
+.navbar-brand {
+  color: #ff8000 !important;
+}
+.navbar-nav .nav-link {
+     color: #ff8000 !important; 
+}
+
+/*Form background color and border changes for all forms*/
+.form {
+  background-color: #fffaf4;
+  padding: 1.75rem;
+  border: 2px solid #ff8000;
+  border-radius: 30px;
+}
+
+.form .form-control:focus {
+  border-color: #ff8000 !important;
+}

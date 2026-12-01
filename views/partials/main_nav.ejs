@@ -1,0 +1,42 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+      <div class="container-fluid">
+        <a class="navbar-brand" href="/">Directory</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <!--Nav bar icons for home and cars using fontawesome-->
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+          <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+            <li class="nav-item">
+              <% if(title=="HOME") {%>
+              <a class="nav-link active" aria-current="page" href="/"><i class="fa-solid fa-house fa-lg"></i> Home</a>
+              <% } else { %>
+              <a class="nav-link" aria-current="page" href="/"><i class="fa-solid fa-house fa-md"></i> Home</a>
+              <% } %>  
+            </li>
+
+            <li class="nav-item">
+              <% if(title=="Cars") {%>
+              <a class="nav-link active" aria-current="page" href="/cars"><i class="fa-solid fa-car-tunnel fa-lg"></i> Cars</a>
+              <% } else { %>
+              <a class="nav-link" aria-current="page" href="/cars"><i class="fa-solid fa-car-tunnel fa-md"></i> Cars</a>
+              <% } %> 
+            </li>
+
+            <% if (typeof displayName !== 'undefined' && displayName) { %>
+              <li class="nav-item">
+                <a class="nav-link" href="/logout"><i class="fa-solid fa-right-from-bracket"></i> Logout (<%= displayName %>)</a>
+              </li>
+            <% } else { %>
+              <li class="nav-item">
+                <a class="nav-link" href="/login"><i class="fa-solid fa-right-to-bracket fa-sm"></i> Login</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="/register"><i class="fa-solid fa-user-plus fa-sm"></i> Register</a>
+              </li>
+            <% } %>
+
+          </ul>
+        </div>
+      </div>
+    </nav>

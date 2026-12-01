@@ -1,0 +1,44 @@
+<%- include partials/header.ejs %>
+<%- include partials/main_nav.ejs %>
+<main class="container py-5 mb-5">
+  <!--Landing page with details about the application-->
+  <div class="row align-items-center bg-light text-dark rounded-4 p-md-5 mb-5">
+    <div class="col-md-6">
+      <h1 class="display-5 fw-bold mb-3">CarTrack </h1>
+      <p class="lead mb-4">CarTrack is a vehicle research directory designed to help you log and organize your research in one place. Instead of scattering notes across tabs or spreadsheets, you can keep track of each vehicle's model name, release year, engine specifications, price, and personal observations in one database.</p>
+      <!--Buttons to view or add a car-->
+      <a href="/cars" class="btn btn-warning btn-lg me-2">
+        <i class="fa-solid fa-car-tunnel"></i> View Cars
+      </a>
+      <a href="/cars/add" class="btn btn-outline-dark btn-lg">
+        <i class="fa-solid fa-circle-plus"></i> Add a Car
+      </a>
+    </div>
+    <!--Image of the 4runner on the right-->
+    <div class="col-md-5 mt-4">
+      <img src="4runner.JPG" alt="Toyota 4runner" class="img-fluid rounded-4 w-100" style="max-height: 350px;">
+    </div>
+    
+   <div class="col-12 bg-dark text-white rounded-4 p-4 mt-5 border border-2">
+      <div class="row align-items-center">
+        <div class="col-md-4 mb-3">
+            <!--Image of the mclaren on the left-->
+          <img src="mclaren570s.JPG" alt="Mclaren" class="img-fluid rounded-4 w-100" style="max-height: 280px;">
+        </div>
+        <!--Instructions on how to use the directory in a list-->
+        <div class="col-md-8">
+          <h2 class="h4 fw-bold mb-4">How to Use CarTrack</h2>
+          <ul>
+            <li class="mb-2">To view currently added vehicles, select View Cars.</li>
+            <li class="mb-2">To log a new vehicle, select Add a Car, enter its name, year, engine, price, and description, and submit the form to save it immediately.</li>
+            <li>Whenever details or prices change, use the action buttons on the cars list to edit an existing record or remove entries.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+</main>
+<%- include partials/footer.ejs %>   

@@ -1,0 +1,58 @@
+<!--include shared header and nav bar-->
+<%- include ../partials/header.ejs %>
+<%- include ../partials/main_nav.ejs %>
+<!-- container for creating a new car record-->
+<div class ="container py-4 mb-5">
+    <div class="row">
+        <div class="offset-md-1 col-md-10">
+            <h1><%= title%></h1>
+            <!--Submit form data via HTTP POST -->
+            <form class="form" method="post">
+
+                <!--car name input field-->
+                <div class="form-group">
+                    <label for="carTextField">Car Name</label>
+                    <input type ="text" class="form-control" id ="carTextField" placeholder="Toyota 4runner" name="name" required>
+                </div>
+                <br>
+                <!--Car model year input field-->
+                <div class="form-group">
+                    <label for="yearTextField">Year</label>
+                    <input type ="text" class="form-control" id ="yearTextField" placeholder="What year was it released?" name="year" required>
+                </div>
+                <br>
+                <!--Engine specifications input field-->
+                <div class="form-group">
+                    <label for="engineTextField">Engine</label>
+                    <input type ="text" class="form-control" id ="engineType" placeholder="6.5L V8" name="engine" required>
+                </div>
+                <br>
+                <!--Price input field-->
+                <div class="form-group">
+                    <label for="priceTextField">Price</label>
+                    <input type ="text" class="form-control" id ="priceTextField" placeholder="Enter the car's price" name="price" required>
+                </div>
+                <br>
+                <!--Textarea for small description -->
+                <div class="form-group">
+                    <label for="descriptionTextField">Description</label>
+                    <textarea type ="text" class="form-control" id ="descriptionTextField" placeholder="Enter a brief description" name="description" required></textarea>
+                </div>
+                <!--Buttons for submission to save the new car, and cancel returns user without saving the new car-->
+                <br>
+                <button class="btn btn-success" type="submit">
+                    <i class ="fa-solid fa-upload"></i>Submit
+                </button>
+                
+                <a href="/cars" class="btn btn-warning">
+                    <i class="fa-solid fa-ban"></i>Cancel
+                </a>
+              
+            </form>
+            
+        </div>
+       
+    </div>
+</div>
+<!-- Include shared footer-->
+<%- include ../partials/footer.ejs %>   

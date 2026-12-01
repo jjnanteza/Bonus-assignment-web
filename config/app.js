@@ -37,7 +37,7 @@ mongoDB.once('open', () => {
 
 //Session
 app.use(session({
-  secret:"Somesecret",
+  secret:process.env.SESSION_SECRET || 'dev-secret-change-in-production',
   saveUninitialized: false,
   resave:false
 }));
